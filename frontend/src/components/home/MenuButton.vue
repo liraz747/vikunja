@@ -4,7 +4,7 @@
 		class="menu-show-button"
 		:title="$t('keyboardShortcuts.toggleMenu')"
 		:aria-label="menuActive ? $t('misc.hideMenu') : $t('misc.showMenu')"
-		@click="baseStore.toggleMenu()"
+		@click="handleClick"
 		@shortkey="() => baseStore.toggleMenu()"
 	/>
 </template>
@@ -17,6 +17,11 @@ import BaseButton from '@/components/base/BaseButton.vue'
 
 const baseStore = useBaseStore()
 const menuActive = computed(() => baseStore.menuActive)
+
+function handleClick(event: MouseEvent) {
+	baseStore.toggleMenu()
+	;(event.target as HTMLElement).blur()
+}
 </script>
 
 <style lang="scss" scoped>
