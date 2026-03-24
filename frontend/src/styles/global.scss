@@ -86,3 +86,19 @@
 @import "components";
 
 @import "custom-properties";
+
+// Automatic RTL text direction detection.
+// Uses the Unicode Bidi algorithm to auto-detect text direction from content,
+// so RTL languages (Hebrew, Arabic, etc.) display correctly without requiring
+// a UI language change. `unicode-bidi: plaintext` is the CSS equivalent of
+// the HTML dir="auto" attribute.
+input[type="text"],
+input[type="search"],
+textarea,
+[contenteditable="true"],
+[contenteditable=""],
+.tiptap__editor .ProseMirror,
+.task-link,
+.tasktext {
+  unicode-bidi: plaintext;
+}
